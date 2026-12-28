@@ -34,6 +34,7 @@ import {
 } from './filtering-engines.js';
 import { ubolog, ubologSet } from './console.js';
 
+import astianUIFilters from './astian-ui-filters.js';
 import cosmeticFilteringEngine from './cosmetic-filtering.js';
 import { hostnameFromURI } from './uri-utils.js';
 import io from './assets.js';
@@ -991,6 +992,11 @@ onBroadcast(msg => {
                 })
             );
         }
+
+        const compatibilityFilters = µb.compileFilters(astianUIFilters, {
+            assetKey: 'astian-ui',
+        });
+        applyCompiledFilters('astian-ui', compatibilityFilters);
 
         if ( µb.inMemoryFilters.length !== 0 ) {
             if ( µb.inMemoryFiltersCompiled === '' ) {
